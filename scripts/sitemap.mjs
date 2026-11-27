@@ -18,3 +18,5 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   .join("\n")}\n</urlset>\n`;
 fs.writeFileSync(path.join(root, "sitemap.xml"), xml);
 console.log(`sitemap.xml: ${urls.length} pages`);
+// Vercel serves 404.html for unknown URLs; the SPA shell then shows the branded not-found page.
+if (fs.existsSync(path.join(root, "__spa-fallback.html"))) fs.copyFileSync(path.join(root, "__spa-fallback.html"), path.join(root, "404.html"));

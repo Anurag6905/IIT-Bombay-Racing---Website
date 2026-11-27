@@ -19,12 +19,15 @@ export function Reveal({
   y = 32,
   className,
   as = "div",
+  immediate = false,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
   as?: "div" | "li" | "section" | "span";
+  /** animate on mount instead of waiting to scroll into view (use above the fold) */
+  immediate?: boolean;
 }) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
@@ -32,9 +35,10 @@ export function Reveal({
     <Comp
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.9, ease, delay }}
+      {...(immediate
+        ? { animate: { opacity: 1, y: 0 } }
+        : { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" } })}
+      transition={{ duration: immediate ? 0.7 : 0.9, ease, delay }}
     >
       {children}
     </Comp>

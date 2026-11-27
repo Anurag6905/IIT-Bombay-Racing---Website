@@ -2,7 +2,7 @@ import type { Route } from "./+types/team";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { seo } from "~/lib/seo";
-import { currentSeason, initials, leadership, managers, subteams, type Division } from "~/data/team";
+import { currentSeason, initials, leadership, subteams, type Division } from "~/data/team";
 import { Button, Container, PageHero, SectionHeading, Tag } from "~/components/ui";
 import { Reveal } from "~/components/motion";
 import { Img } from "~/components/Img";
@@ -42,7 +42,7 @@ export default function Team() {
         <Container>
           <SectionHeading eyebrow="Leadership" title="Core team" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[...leadership, ...managers].map((p, i) => (
+            {leadership.map((p, i) => (
               <Reveal key={p.name} delay={(i % 4) * 0.06}>
                 <div className="card group relative h-full overflow-hidden p-6 transition duration-500 hover:-translate-y-1 hover:border-magenta/40">
                   <div className="absolute -right-10 -top-10 size-40 rounded-full bg-purple/20 blur-3xl transition group-hover:bg-magenta/30" />

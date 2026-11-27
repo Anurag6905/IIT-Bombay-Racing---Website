@@ -60,7 +60,18 @@ export function Button({
   return (
     <motion.span style={{ x: sx, y: sy }} className="inline-block" onMouseMove={move} onMouseLeave={reset}>
       {to ? (
-        external ? (
+        to.startsWith("#") ? (
+          <a
+            href={to}
+            className={styles}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(to.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          >
+            {inner}
+          </a>
+        ) : external ? (
           <a href={to} target={to.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={styles}>
             {inner}
           </a>
@@ -155,7 +166,7 @@ export function PageHero({
         </div>
       )}
       <Container>
-        <Reveal>
+        <Reveal immediate>
           <p className="eyebrow mb-6 flex items-center gap-3">
             <span className="h-px w-8 bg-magenta" />
             {eyebrow}
@@ -169,11 +180,15 @@ export function PageHero({
           wordClassName={(_, i) => (i === title.split(" ").length - 1 ? "text-brand" : undefined)}
         />
         {intro && (
-          <Reveal delay={0.3}>
+          <Reveal immediate delay={0.2}>
             <div className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>
           </Reveal>
         )}
-        {children && <Reveal delay={0.45}>{children}</Reveal>}
+        {children && (
+          <Reveal immediate delay={0.3}>
+            {children}
+          </Reveal>
+        )}
       </Container>
     </section>
   );
