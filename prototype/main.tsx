@@ -6,7 +6,7 @@
 import "~/app.css";
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { createHashRouter, RouterProvider, useLocation, useParams, Outlet } from "react-router";
+import { createMemoryRouter, RouterProvider, useLocation, useParams, Outlet } from "react-router";
 import SiteLayout from "~/routes/_site";
 import Home from "~/routes/home";
 import About from "~/routes/about";
@@ -24,9 +24,32 @@ import Contact from "~/routes/contact";
 import NotFound from "~/routes/not-found";
 import { carBySlug } from "~/data/cars";
 
+/**
+ * The preview host only passes plain #names through its address bar (no "#/path"),
+ * so routing happens in memory and the current page is mirrored as a simple hash:
+ * /cars/e14 <-> #cars-e14, /team/alumni <-> #team-alumni, / <-> no hash.
+ */
+const toHash = (path: string) => path.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+function fromHash(hash: string) {
+  const h = hash.replace(/^#/, "");
+  if (!h) return "/";
+  if (h.startsWith("cars-")) return `/cars/${h.slice(5)}`;
+  if (h === "team-alumni") return "/team/alumni";
+  return `/${h}`;
+}
+
 function ScrollTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    try {
+      const h = toHash(pathname);
+      const url = h ? `#${h}` : window.location.pathname + window.location.search;
+      if (window.location.hash !== (h ? `#${h}` : "")) history.replaceState(null, "", url);
+    } catch {
+      /* the preview may block history updates; navigation still works */
+    }
+  }, [pathname]);
   return <Outlet />;
 }
 
@@ -38,7 +61,7 @@ function Car() {
 
 const P = (C: any) => <C {...({} as any)} />;
 
-const router = createHashRouter([
+const router = createMemoryRouter([
   {
     element: <ScrollTop />,
     children: [
@@ -63,7 +86,12 @@ const router = createHashRouter([
       },
     ],
   },
-]);
+], { initialEntries: [fromHash(window.location.hash)] });
+
+window.addEventListener("hashchange", () => {
+  const target = fromHash(window.location.hash);
+  if (target !== router.state.location.pathname) router.navigate(target);
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
