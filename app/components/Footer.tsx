@@ -1,0 +1,107 @@
+import { Link } from "react-router";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { site } from "~/data/site";
+import { Container, Logo, SocialIcon } from "./ui";
+
+const columns = [
+  {
+    title: "Team",
+    links: [
+      ["About", "/about"],
+      ["Team", "/team"],
+      ["Past teams", "/team/alumni"],
+      ["Join us", "/join"],
+    ],
+  },
+  {
+    title: "Machines",
+    links: [
+      ["All cars", "/cars"],
+      ["E14", "/cars/e14"],
+      ["Driverless", "/driverless"],
+      ["Results", "/results"],
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      ["Partners", "/partners"],
+      ["Support us", "/support"],
+      ["News", "/news"],
+      ["Contact", "/contact"],
+    ],
+  },
+];
+
+export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["-12%", "0%"]);
+
+  return (
+    <footer ref={ref} className="noise relative overflow-hidden border-t border-line bg-ink-2 pt-20">
+      <div className="absolute inset-x-0 top-0 h-1 bg-brand" />
+      <Container>
+        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <Logo className="h-14" />
+            <p className="mt-6 max-w-sm leading-relaxed text-muted">
+              {site.tagline}. Designing, building and racing from the Racing Design Lab at IIT Bombay since {site.founded}.
+            </p>
+            <div className="mt-6 flex gap-3">
+              {Object.entries(site.socials).map(([k, href]) => (
+                <a
+                  key={k}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`IIT Bombay Racing on ${k}`}
+                  className="grid size-11 place-items-center rounded-full border border-white/10 text-white/70 transition hover:border-magenta hover:bg-magenta hover:text-white"
+                >
+                  <SocialIcon name={k} className="size-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3 className="eyebrow mb-5 font-mono text-[0.7rem] font-normal tracking-[0.22em]">{col.title}</h3>
+              <ul className="space-y-1">
+                {col.links.map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to} className="inline-block py-1.5 text-white/80 transition hover:translate-x-1 hover:text-white">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-6 border-t border-line pt-8 text-sm text-muted md:grid-cols-2">
+          <address className="not-italic leading-relaxed">
+            {site.address.join(" · ")}
+            <br />
+            <a href={`mailto:${site.email}`} className="text-white/80 hover:text-white">
+              {site.email}
+            </a>
+          </address>
+          <p className="md:text-right">
+            © {new Date().getFullYear()} IIT Bombay Racing · Built by the Web & Tech team
+          </p>
+        </div>
+      </Container>
+
+      <motion.div
+        aria-hidden
+        style={{ x }}
+        className="text-outline mt-10 select-none whitespace-nowrap font-display text-[clamp(4rem,14vw,14rem)] font-bold leading-[0.85] tracking-tighter"
+      >
+        RACING UP THE LADDER
+      </motion.div>
+      <div className="checker h-4 w-full text-white/10" />
+    </footer>
+  );
+}

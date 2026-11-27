@@ -143,7 +143,7 @@ async function lineArt(src, key, height) {
 await lineArt(path.join(SRC, "logos", "car-outline.svg"), "brand/car-outline", 1100);
 
 async function logo(src, key, height, flattenBg) {
-  let img = sharp(src, { density: 400 });
+  let img = sharp(src, { density: 72, limitInputPixels: false });
   if (flattenBg) img = img.flatten({ background: flattenBg });
   const trimmed = await img.trim({ threshold: 12 }).resize({ height }).toBuffer({ resolveWithObject: true });
   fs.mkdirSync(path.join(OUT, "brand"), { recursive: true });
