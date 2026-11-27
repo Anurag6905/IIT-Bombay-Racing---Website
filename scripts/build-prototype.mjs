@@ -18,5 +18,5 @@ for (const [k, e] of Object.entries(m)) {
     for (const w of keep.length ? keep : [e.widths.at(-1)]) (copy(`img/${k}-${w}.webp`), n++);
   } else (copy(`img/${k}.webp`), n++);
 }
-copy("favicon.svg");
+copy("favicon.png");
 console.log(`copied ${n} images`);

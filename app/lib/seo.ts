@@ -9,7 +9,7 @@ interface SeoInput {
 
 /** Builds the <meta> list for a route: title, description, canonical, Open Graph and Twitter. */
 export function seo({ title, description = site.description, path = "/", image = "/img/og.jpg" }: SeoInput = {}) {
-  const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+  const fullTitle = title ? `${title} · ${site.name}` : site.name;
   const url = `${site.url}${path === "/" ? "" : path}`;
   const img = image.startsWith("http") ? image : `${site.url}${image}`;
   return [
