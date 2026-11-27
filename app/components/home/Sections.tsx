@@ -370,7 +370,7 @@ export function PartnerWall() {
       </Container>
       <div className="mt-16 space-y-4">
         {[rest.slice(0, half), rest.slice(half)].map((row, r) => (
-          <Marquee key={r} reverse={r === 1} speed={50}>
+          <Marquee key={r} reverse={r === 1} speed={80}>
             {row.map((p) => (
               <div key={p.name} className="mx-2 grid h-24 w-52 shrink-0 place-items-center rounded-2xl border border-line bg-white/[0.02] px-6 transition hover:border-white/25 hover:bg-white/[0.05]">
                 <img src={partnerLogo(p)} alt={p.name} loading="lazy" className="max-h-11 w-auto max-w-full opacity-75 transition hover:opacity-100" />

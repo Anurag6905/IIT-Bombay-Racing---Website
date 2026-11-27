@@ -32,15 +32,17 @@
   --animate-marquee-rev: marquee 40s linear infinite reverse;
   --animate-spin-slow: spin 18s linear infinite;
   --animate-shine: shine 6s ease-in-out infinite;
+}
 
-  @keyframes marquee {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
-  @keyframes shine {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+/* Keyframes live outside @theme so they're always in the CSS
+   (inside @theme, Tailwind drops them unless an animate-* utility uses them). */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @layer base {
