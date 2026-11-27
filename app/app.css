@@ -1,15 +1,14 @@
 @import "tailwindcss";
 @source "./";
-@import "@fontsource-variable/unbounded";
 @import "@fontsource-variable/inter";
 
 /* ─── Brand tokens ─────────────────────────────────────────────
    Navy #16384D · Deep Purple #493787 · Indigo #4C3689
    Purple Accent #923381 · Magenta #CA2E66 (call to action)      */
 @theme {
-  --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+  --font-display: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Inter Variable", "Inter", system-ui, sans-serif;
 
   --color-navy: #16384d;
   --color-purple: #493787;
@@ -68,7 +67,7 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }

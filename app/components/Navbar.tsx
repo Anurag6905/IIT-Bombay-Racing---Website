@@ -39,14 +39,14 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-5"
+        className="fixed inset-x-0 top-0 z-50 mx-auto max-w-[1400px] px-5 pt-3 sm:px-8 md:pt-5 lg:px-12"
         animate={{ y: hidden ? -120 : 0 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
         <nav
           aria-label="Main"
           className={cn(
-            "flex w-full max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-all duration-500",
+            "flex w-full items-center justify-between gap-4 rounded-full px-3 py-2 transition-all duration-500 md:px-4",
             scrolled || open ? "glass shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)]" : "bg-transparent",
           )}
         >
