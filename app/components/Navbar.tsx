@@ -62,7 +62,7 @@ export function Navbar() {
                   prefetch="intent"
                   className={({ isActive }) =>
                     cn(
-                      "relative block rounded-full px-4 py-2 text-[0.82rem] font-medium tracking-wide transition-colors",
+                      "relative block rounded-full px-3 py-2 text-[0.95rem] font-normal xl:px-4 tracking-normal transition-colors",
                       isActive ? "text-white" : "text-white/65 hover:text-white",
                     )
                   }
