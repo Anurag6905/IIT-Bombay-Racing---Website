@@ -359,11 +359,10 @@ export function PartnerWall() {
               href={title.url}
               target="_blank"
               rel="noreferrer"
-              className="glow-ring group relative flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] bg-surface p-12"
+              className="group flex flex-col items-center justify-center gap-6 rounded-[2rem] border border-line bg-black px-8 py-14 text-center"
             >
-              <div className="stripes absolute inset-0 opacity-40" />
-              <span className="eyebrow relative">Title sponsor</span>
-              <img src={partnerLogo(title)} alt={title.name} className="relative h-20 w-auto transition duration-500 group-hover:scale-105 md:h-28" loading="lazy" />
+              <span className="eyebrow">Title sponsor</span>
+              <img src={partnerLogo(title)} alt={title.name} className="h-20 w-auto transition duration-500 group-hover:scale-105 md:h-28" loading="lazy" />
             </a>
           </Reveal>
         </div>
