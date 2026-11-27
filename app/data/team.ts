@@ -24,12 +24,6 @@ export const leadership: Person[] = [
   { name: "Aryan Kayande", role: "CTO Autonomous Vision & Motion Planning", division: "Driverless" },
 ];
 
-export const managers: Person[] = [
-  { name: "Anurag Desai", role: "Creatives Manager", division: "Business" },
-  { name: "Narayana Malla", role: "Web & Tech Manager", division: "Business" },
-  { name: "Vedant Deshmukh", role: "Marketing & Operations Manager", division: "Business" },
-];
-
 export interface Subteam {
   name: string;
   short?: string;
