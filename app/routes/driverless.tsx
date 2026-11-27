@@ -21,12 +21,12 @@ const stack = [
 ];
 
 const hardware = [
-  { icon: Cpu, name: "NVIDIA Jetson AGX Orin", spec: "64 GB compute" },
-  { icon: Radar, name: "Ouster OS1-128", spec: "128-channel LiDAR" },
-  { icon: Camera, name: "ZED 2i", spec: "Stereo cameras" },
-  { icon: Gauge, name: "SBG Ellipse-N", spec: "GNSS / INS" },
-  { icon: ShieldAlert, name: "Pneumatic EBS", spec: "Emergency braking" },
-  { icon: Navigation, name: "Bevel-gear actuator", spec: "Autonomous steering" },
+  { icon: Cpu, name: "NVIDIA Jetson AGX Orin", spec: "64 GB compute", does: "Runs perception, mapping and planning on board, in real time." },
+  { icon: Radar, name: "Ouster OS1-128", spec: "128-channel LiDAR", does: "Measures the distance to every cone around the car in 3D." },
+  { icon: Camera, name: "ZED 2i", spec: "Stereo cameras", does: "Sees cone colours, so the car knows the left edge from the right." },
+  { icon: Gauge, name: "SBG Ellipse-N", spec: "GNSS / INS", does: "Tracks the car's position, speed and heading many times a second." },
+  { icon: ShieldAlert, name: "Pneumatic EBS", spec: "Emergency braking", does: "Stops the car safely on its own if anything goes wrong." },
+  { icon: Navigation, name: "Bevel-gear actuator", spec: "Autonomous steering", does: "Turns the steering wheel with no driver in the seat." },
 ];
 
 const milestones = [
@@ -88,17 +88,20 @@ export default function Driverless() {
               <Img name="cars/d1" alt="D1 driverless car on track at Formula Bharat 2026" className="h-full w-full" />
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid auto-rows-fr gap-3 self-center sm:grid-cols-2">
             {hardware.map((h, i) => (
-              <Reveal key={h.name} delay={i * 0.06}>
-                <div className="card flex h-full items-center gap-4 p-5">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5">
-                    <h.icon className="size-5 text-magenta-bright" />
-                  </span>
-                  <div>
-                    <div className="font-semibold">{h.name}</div>
-                    <div className="text-sm text-muted">{h.spec}</div>
+              <Reveal key={h.name} delay={i * 0.06} className="h-full">
+                <div className="card group flex h-full flex-col gap-4 p-6 transition hover:border-magenta/40">
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 transition group-hover:bg-magenta">
+                      <h.icon className="size-5 text-magenta-bright transition group-hover:text-white" />
+                    </span>
+                    <div>
+                      <div className="font-semibold leading-tight">{h.name}</div>
+                      <div className="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">{h.spec}</div>
+                    </div>
                   </div>
+                  <p className="text-sm leading-relaxed text-white/75">{h.does}</p>
                 </div>
               </Reveal>
             ))}
