@@ -5,7 +5,6 @@ export default [
     index("routes/home.tsx"),
     route("about", "routes/about.tsx"),
     route("team", "routes/team.tsx"),
-    route("team/alumni", "routes/alumni.tsx"),
     route("cars", "routes/cars.tsx"),
     route("cars/:slug", "routes/car.tsx"),
     route("results", "routes/results.tsx"),

@@ -10,7 +10,7 @@ const columns = [
     links: [
       ["About", "/about"],
       ["Team", "/team"],
-      ["Past teams", "/team/alumni"],
+      ["Past teams", "/team#past-teams"],
       ["Join us", "/join"],
     ],
   },

@@ -10,7 +10,6 @@ export default {
       "/",
       "/about",
       "/team",
-      "/team/alumni",
       "/cars",
       ...cars.map((c) => `/cars/${c.slug}`),
       "/results",

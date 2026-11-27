@@ -4,6 +4,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/team/alumni", "destination": "/team#past-teams", "permanent": true },
     { "source": "/team.html", "destination": "/team", "permanent": true },
     { "source": "/achievements.html", "destination": "/results", "permanent": true },
     { "source": "/cars.html", "destination": "/cars", "permanent": true },

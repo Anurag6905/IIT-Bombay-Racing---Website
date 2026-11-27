@@ -11,7 +11,6 @@ import SiteLayout from "~/routes/_site";
 import Home from "~/routes/home";
 import About from "~/routes/about";
 import Team from "~/routes/team";
-import Alumni from "~/routes/alumni";
 import Cars from "~/routes/cars";
 import CarPage from "~/routes/car";
 import Results from "~/routes/results";
@@ -27,14 +26,13 @@ import { carBySlug } from "~/data/cars";
 /**
  * The preview host only passes plain #names through its address bar (no "#/path"),
  * so routing happens in memory and the current page is mirrored as a simple hash:
- * /cars/e14 <-> #cars-e14, /team/alumni <-> #team-alumni, / <-> no hash.
+ * /cars/e14 <-> #cars-e14, /team <-> #team, / <-> no hash.
  */
 const toHash = (path: string) => path.replace(/^\/|\/$/g, "").replace(/\//g, "-");
 function fromHash(hash: string) {
   const h = hash.replace(/^#/, "");
   if (!h) return "/";
   if (h.startsWith("cars-")) return `/cars/${h.slice(5)}`;
-  if (h === "team-alumni") return "/team/alumni";
   return `/${h}`;
 }
 
@@ -71,7 +69,6 @@ const router = createMemoryRouter([
           { index: true, element: P(Home) },
           { path: "about", element: P(About) },
           { path: "team", element: P(Team) },
-          { path: "team/alumni", element: P(Alumni) },
           { path: "cars", element: P(Cars) },
           { path: "cars/:slug", element: <Car /> },
           { path: "results", element: P(Results) },
