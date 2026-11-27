@@ -2,12 +2,12 @@
 import sharp from "sharp";
 import fs from "node:fs";
 
-// Favicon and app icons come from the official logo with its background removed.
-const logo = await sharp("assets-src/logos/logo-2025.png", { limitInputPixels: false }).trim().toBuffer();
+// Favicon and app icons come from the official white-text logo (IIT Bombay and NRB Bearings in white), transparent background.
+const logo = await sharp("assets-src/logos/logo-white.svg", { density: 72, limitInputPixels: false }).trim().toBuffer();
 const square = (size, background = { r: 0, g: 0, b: 0, alpha: 0 }) =>
   sharp(logo).resize(size, size, { fit: "contain", background }).flatten(background.alpha === 0 ? false : { background }).png().toBuffer();
 fs.writeFileSync("public/favicon.png", await square(96));
-fs.writeFileSync("public/apple-touch-icon.png", await sharp(await square(150)).extend({ top: 15, bottom: 15, left: 15, right: 15, background: "#ffffff" }).flatten({ background: "#ffffff" }).png().toBuffer());
+fs.writeFileSync("public/apple-touch-icon.png", await sharp(await square(150)).extend({ top: 15, bottom: 15, left: 15, right: 15, background: "#07060c" }).flatten({ background: "#07060c" }).png().toBuffer());
 fs.writeFileSync("public/icon-192.png", await square(192));
 fs.writeFileSync("public/icon-512.png", await square(512));
 // ICO with 16, 32 and 48 px PNG images
