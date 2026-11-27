@@ -42,14 +42,13 @@ export default function Partners() {
       </PageHero>
 
       <Container className="pb-24">
-        {tiers.map(({ tier, blurb }) => {
+        {tiers.map(({ tier }) => {
           const list = partners.filter((p) => p.tier === tier);
           if (!list.length) return null;
           return (
             <section key={tier} className="mb-16">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
                 <h2 className={cn("font-display text-3xl font-bold", tier === "Title" && "text-brand")}>{tier === "Partner" ? "Partners" : `${tier}`}</h2>
-                <p className="text-sm text-muted">{blurb}</p>
               </div>
               <div className={cn("grid gap-4", tier === "Title" ? "" : "sm:grid-cols-2 lg:grid-cols-4")}>
                 {list.map((p, i) => (
