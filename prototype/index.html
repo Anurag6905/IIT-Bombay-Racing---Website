@@ -1,6 +1,22 @@
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IIT Bombay Racing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07060c">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+  /* The preview host adds its own light reset (light color-scheme, 14px system font).
+     These unlayered rules come after it and restore the site's own base styles. */
+  :root, html { color-scheme: dark; background: #07060c; color: #fff; }
+  body {
+    margin: 0;
+    background: #07060c;
+    color: #fff;
+    font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: "Unbounded Variable", "Unbounded", system-ui, sans-serif; }
+</style>
 <div id="root"></div>
 <script type="module" src="./main.tsx"></script>

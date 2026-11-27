@@ -31,5 +31,10 @@ export default defineConfig({
   publicDir: false,
   plugins: [relativeImages(), tailwindcss(), react()],
   resolve: { alias: { "~": path.resolve(import.meta.dirname, "app") } },
-  build: { outDir: "../dist-prototype", emptyOutDir: true, assetsInlineLimit: 0 },
+  build: {
+    outDir: "../dist-prototype",
+    emptyOutDir: true,
+    // Fonts are embedded so they load even where the preview host only allows its own font CDN.
+    assetsInlineLimit: (file: string) => file.endsWith(".woff2"),
+  },
 });
