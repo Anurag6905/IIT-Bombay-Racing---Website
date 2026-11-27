@@ -20,7 +20,6 @@ export const primaryNav = [
 export function Navbar() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const location = useLocation();
@@ -28,7 +27,6 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setHidden(y > prev && y > 240 && !open);
-    setScrolled(y > 24);
   });
 
   useEffect(() => setOpen(false), [location.pathname]);
@@ -47,7 +45,7 @@ export function Navbar() {
           aria-label="Main"
           className={cn(
             "flex w-full items-center justify-between gap-4 rounded-full px-3 py-2 transition-all duration-500 md:px-4",
-            scrolled || open ? "glass shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)]" : "bg-transparent",
+            "bg-transparent",
           )}
         >
           <Link to="/" aria-label="IIT Bombay Racing home" className="shrink-0">
