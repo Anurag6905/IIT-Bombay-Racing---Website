@@ -45,7 +45,7 @@ export default function Join() {
 
       <Marquee speed={55} className="pb-24">
         {photos.map((p) => (
-          <div key={p} className="mx-2 h-64 w-80 shrink-0 overflow-hidden rounded-3xl border border-line md:h-80 md:w-[26rem]">
+          <div key={p} className="mx-1.5 h-52 w-64 shrink-0 overflow-hidden rounded-3xl border border-line sm:mx-2 sm:h-64 sm:w-80 md:h-80 md:w-[26rem]">
             <Img name={p} alt="" sizes="420px" className="h-full w-full" />
           </div>
         ))}
@@ -54,10 +54,10 @@ export default function Join() {
       <section className="border-y border-line bg-ink-2 py-24">
         <Container>
           <SectionHeading eyebrow="How it works" title="Four steps to the paddock" />
-          <div className="relative grid gap-4 md:grid-cols-4">
+          <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.1}>
-                <div className="card relative h-full overflow-hidden p-7">
+                <div className="card relative h-full overflow-hidden p-6 sm:p-7">
                   <motion.div
                     className="bg-brand absolute inset-x-0 top-0 h-1 origin-left"
                     initial={{ scaleX: 0 }}

@@ -53,12 +53,14 @@ export default function Team() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {leadership.map((p, i) => (
               <Reveal key={p.name} delay={(i % 4) * 0.06}>
-                <div className="card group relative h-full overflow-hidden p-6 transition duration-500 hover:-translate-y-1 hover:border-magenta/40">
+                <div className="card group relative flex h-full items-start gap-4 overflow-hidden p-5 transition duration-500 hover:-translate-y-1 hover:border-magenta/40 sm:block sm:p-6">
                   <div className="absolute -right-10 -top-10 size-40 rounded-full bg-purple/20 blur-3xl transition group-hover:bg-magenta/30" />
-                  <div className="relative grid size-16 place-items-center rounded-2xl bg-brand font-display text-xl font-bold">{initials(p.name)}</div>
-                  <h3 className="relative mt-6 font-display text-lg font-semibold">{p.name}</h3>
-                  <p className="relative mt-1.5 text-sm leading-snug text-muted">{p.role}</p>
-                  <Tag className="relative mt-5">{p.division}</Tag>
+                  <div className="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-brand font-display text-lg font-bold sm:size-16 sm:text-xl">{initials(p.name)}</div>
+                  <div className="relative min-w-0">
+                    <h3 className="font-display text-lg font-semibold sm:mt-6">{p.name}</h3>
+                    <p className="mt-1.5 text-sm leading-snug text-muted">{p.role}</p>
+                    <Tag className="mt-3 sm:mt-5">{p.division}</Tag>
+                  </div>
                 </div>
               </Reveal>
             ))}

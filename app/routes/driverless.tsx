@@ -49,10 +49,10 @@ export default function Driverless() {
       <section className="py-20">
         <Container>
           <SectionHeading eyebrow="The stack" title="From photons to steering angle" />
-          <div className="relative grid gap-4 md:grid-cols-4">
+          <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <motion.div
               aria-hidden
-              className="bg-brand absolute left-0 top-12 hidden h-px md:block"
+              className="bg-brand absolute left-0 top-12 hidden h-px lg:block"
               initial={{ width: 0 }}
               whileInView={{ width: "100%" }}
               viewport={{ once: true }}
@@ -115,9 +115,9 @@ export default function Driverless() {
           <div className="grid gap-4 md:grid-cols-3">
             {milestones.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.1}>
-                <div className={`h-full rounded-3xl p-8 ${i === 2 ? "bg-brand" : "card"}`}>
+                <div className={`h-full rounded-3xl p-6 sm:p-8 ${i === 2 ? "bg-brand" : "card"}`}>
                   <Tag>{m.year}</Tag>
-                  <h3 className="mt-6 font-display text-2xl font-bold">{m.title}</h3>
+                  <h3 className="mt-6 font-display text-2xl font-bold md:text-xl lg:text-2xl">{m.title}</h3>
                   <p className="mt-3 text-white/80">{m.text}</p>
                 </div>
               </Reveal>

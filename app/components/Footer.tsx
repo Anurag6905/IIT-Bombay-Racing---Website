@@ -40,12 +40,12 @@ export function Footer() {
   const x = useTransform(scrollYProgress, [0, 1], ["-12%", "0%"]);
 
   return (
-    <footer ref={ref} className="noise relative overflow-hidden border-t border-line bg-ink-2 pt-20">
+    <footer ref={ref} className="noise relative overflow-hidden border-t border-line bg-ink-2 pt-16 md:pt-20">
       <div className="absolute inset-x-0 top-0 h-1 bg-brand" />
       <Container>
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div>
-            <Logo className="h-14" />
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-12">
+          <div className="col-span-2 sm:col-span-3 md:col-span-1">
+            <Logo className="h-12 md:h-14" />
             <p className="mt-6 max-w-sm leading-relaxed text-muted">
               {site.tagline}. Designing, building and racing from the Racing Design Lab at IIT Bombay since {site.founded}.
             </p>
@@ -66,11 +66,11 @@ export function Footer() {
           </div>
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="eyebrow mb-5 font-mono text-[0.7rem] font-normal tracking-[0.22em]">{col.title}</h3>
-              <ul className="space-y-1">
+              <h3 className="eyebrow mb-3 font-mono md:mb-5 text-[0.7rem] font-normal tracking-[0.22em]">{col.title}</h3>
+              <ul className="md:space-y-1">
                 {col.links.map(([label, to]) => (
                   <li key={to}>
-                    <Link to={to} className="inline-block py-1.5 text-white/80 transition hover:translate-x-1 hover:text-white">
+                    <Link to={to} className="inline-block py-2.5 text-white/80 transition md:py-1.5 hover:translate-x-1 hover:text-white">
                       {label}
                     </Link>
                   </li>
@@ -80,11 +80,11 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-6 border-t border-line pt-8 text-sm text-muted md:grid-cols-2">
+        <div className="mt-12 grid gap-6 border-t md:mt-16 border-line pt-8 text-sm text-muted md:grid-cols-2">
           <address className="not-italic leading-relaxed">
             {site.address.join(" · ")}
             <br />
-            <a href={`mailto:${site.email}`} className="text-white/80 hover:text-white">
+            <a href={`mailto:${site.email}`} className="inline-block break-all py-2 text-white/80 hover:text-white md:py-0">
               {site.email}
             </a>
           </address>
@@ -102,6 +102,7 @@ export function Footer() {
         RACING UP THE LADDER
       </motion.div>
       <div className="checker h-4 w-full text-white/10" />
+      <div className="h-[env(safe-area-inset-bottom)]" />
     </footer>
   );
 }

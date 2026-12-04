@@ -46,17 +46,17 @@ export default function Results() {
         intro="Two overall titles in Portugal, a national championship, five Formula Student Awards at Silverstone, and a list of India's firsts."
         image={<Img name="photos/fsch-flag" alt="" priority className="h-full w-full" />}
       >
-        <div className="mt-10 flex flex-wrap gap-10">
+        <div className="mt-8 grid max-w-xl grid-cols-3 gap-4 sm:mt-10 sm:flex sm:max-w-none sm:flex-wrap sm:gap-10">
           {[
             { v: results.length, l: "Results on record" },
             { v: wins, l: "Overall wins" },
             { v: podiums.length, l: "Podiums & titles" },
           ].map((s) => (
             <div key={s.l}>
-              <div className="font-display text-5xl font-bold">
+              <div className="font-display text-4xl font-bold sm:text-5xl">
                 <Counter value={s.v} />
               </div>
-              <div className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-muted">{s.l}</div>
+              <div className="mt-1 font-mono text-[0.65rem] uppercase leading-snug tracking-[0.12em] text-muted sm:text-xs sm:tracking-[0.2em]">{s.l}</div>
             </div>
           ))}
         </div>
@@ -67,12 +67,12 @@ export default function Results() {
         <div className="grid gap-4 md:grid-cols-3">
           {podiums.slice(0, 3).map((r, i) => (
             <Reveal key={r.competition + r.cls} delay={i * 0.08}>
-              <div className={cn("relative h-full overflow-hidden rounded-3xl p-8", i === 0 ? "bg-brand" : "card")}>
+              <div className={cn("relative h-full overflow-hidden rounded-3xl p-6 sm:p-8", i === 0 ? "bg-brand" : "card")}>
                 <Trophy className="size-7" />
-                <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-white/70">
+                <p className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-white/70 sm:mt-10 sm:tracking-[0.2em]">
                   {r.competition} · {r.year}
                 </p>
-                <p className="mt-2 font-display text-3xl font-bold leading-tight">{r.headline}</p>
+                <p className="mt-2 font-display text-[1.75rem] font-bold leading-tight md:text-2xl lg:text-3xl">{r.headline}</p>
                 <div className="absolute -bottom-8 -right-2 font-display text-[8rem] font-black leading-none text-white/10">P{r.rank}</div>
               </div>
             </Reveal>

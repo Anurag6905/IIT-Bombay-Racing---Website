@@ -31,10 +31,10 @@ export function ContactForm({ defaultTopic = "General" }: { defaultTopic?: (type
   }
 
   const field =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-white placeholder:text-dim outline-none transition focus:border-magenta focus:bg-white/[0.05]";
+    "w-full min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 sm:px-5 sm:py-4 text-white placeholder:text-dim outline-none transition focus:border-magenta focus:bg-white/[0.05]";
 
   return (
-    <div className="card relative overflow-hidden p-6 md:p-10">
+    <div className="card relative overflow-hidden p-5 sm:p-6 md:p-10">
       <AnimatePresence mode="wait">
         {sent ? (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="grid min-h-[420px] place-items-center text-center">
@@ -44,14 +44,14 @@ export function ContactForm({ defaultTopic = "General" }: { defaultTopic?: (type
               </div>
               <h3 className="mt-6 font-display text-2xl font-bold">Thanks, message ready</h3>
               <p className="mt-2 text-muted">If your email app didn't open, write to us at {site.email}.</p>
-              <button onClick={() => setSent(false)} className="mt-6 text-sm text-magenta-bright underline underline-offset-4">
+              <button onClick={() => setSent(false)} className="mt-4 min-h-11 px-2 text-sm text-magenta-bright underline underline-offset-4">
                 Send another
               </button>
             </div>
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={onSubmit} exit={{ opacity: 0 }} className="space-y-4">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="eyebrow mb-3">What's it about?</legend>
               <div className="flex flex-wrap gap-2">
                 {topics.map((t) => (
@@ -60,7 +60,7 @@ export function ContactForm({ defaultTopic = "General" }: { defaultTopic?: (type
                     key={t}
                     onClick={() => setTopic(t)}
                     aria-pressed={topic === t}
-                    className={cn("rounded-full border px-4 py-2 text-sm transition", topic === t ? "border-magenta bg-magenta text-white" : "border-white/10 text-white/70 hover:text-white")}
+                    className={cn("min-h-10 rounded-full border px-4 py-2 text-sm transition", topic === t ? "border-magenta bg-magenta text-white" : "border-white/10 text-white/70 hover:text-white")}
                   >
                     {t}
                   </button>
@@ -79,14 +79,14 @@ export function ContactForm({ defaultTopic = "General" }: { defaultTopic?: (type
             </div>
             <label className="block">
               <span className="sr-only">Company or organisation</span>
-              <input name="org" placeholder="Company or organisation (optional)" className={field} autoComplete="organization" />
+              <input name="org" placeholder="Organisation (optional)" className={field} autoComplete="organization" />
             </label>
             <label className="block">
               <span className="sr-only">Message</span>
               <textarea required name="message" rows={5} placeholder="How can we work together?" className={cn(field, "resize-none")} />
             </label>
             <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <button type="submit" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-magenta px-7 py-3 font-semibold transition hover:bg-magenta-bright">
+            <button type="submit" className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-magenta px-7 py-3 font-semibold sm:w-auto transition hover:bg-magenta-bright">
               Send message <Send className="size-4 transition group-hover:translate-x-1" />
             </button>
           </motion.form>

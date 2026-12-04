@@ -37,15 +37,15 @@ export default function Cars() {
       />
 
       <Container className="pb-24">
-        <div className="sticky top-24 z-20 mb-10 flex justify-center">
-          <div className="glass flex gap-1 overflow-x-auto rounded-full p-1.5" role="tablist" aria-label="Filter by era">
+        <div className="sticky top-20 z-20 mb-8 flex justify-center md:top-24 md:mb-10">
+          <div className="glass no-scrollbar flex max-w-full gap-0.5 overflow-x-auto rounded-full p-1 sm:gap-1 sm:p-1.5" role="tablist" aria-label="Filter by era">
             {eras.map((e) => (
               <button
                 key={e}
                 role="tab"
                 aria-selected={era === e}
                 onClick={() => setEra(e)}
-                className={cn("relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition", era === e ? "text-white" : "text-white/60 hover:text-white")}
+                className={cn("relative min-h-10 shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[0.8rem] font-medium transition sm:px-4 sm:text-sm", era === e ? "text-white" : "text-white/60 hover:text-white")}
               >
                 {era === e && <motion.span layoutId="era-pill" className="absolute inset-0 rounded-full bg-magenta" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
                 <span className="relative">{e}</span>
@@ -69,7 +69,7 @@ export default function Cars() {
           <div className="space-y-3">
             {weights.map(({ c, kg }, i) => (
               <Reveal key={c.slug} delay={i * 0.04}>
-                <Link to={`/cars/${c.slug}`} className="group grid grid-cols-[6.5rem_1fr_4.5rem] items-center gap-4 md:grid-cols-[9rem_1fr_5rem]">
+                <Link to={`/cars/${c.slug}`} className="group grid grid-cols-[5.75rem_1fr_3.75rem] items-center gap-3 md:grid-cols-[9rem_1fr_5rem] md:gap-4">
                   <span className="font-display text-sm font-semibold md:text-base">
                     {c.name} <span className="font-mono text-xs text-dim">{c.year}</span>
                   </span>

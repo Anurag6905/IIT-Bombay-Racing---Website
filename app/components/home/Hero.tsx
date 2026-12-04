@@ -11,7 +11,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 const dials = [
   { pct: 0.78, value: "7.78", unit: "kWh", label: "Usable energy" },
   { pct: 0.67, value: "403", unit: "Volts", label: "Peak pack" },
-  { pct: 0.84, value: "3360", unit: "Nm / deg", label: "Torsional stiffness" },
+  { pct: 0.7, value: "140", unit: "km/h", label: "Max speed" },
   { pct: 0.54, value: "2.7", unit: "L / D", label: "Aero efficiency" },
 ];
 
@@ -99,7 +99,7 @@ export function Hero() {
               <span className="text-magenta-bright transition group-hover:translate-x-0.5">→</span>
             </Link>
           </motion.div>
-          <h1 className="mt-6 font-display text-[clamp(1.9rem,3.6vw,3.4rem)] font-bold leading-[1.02] tracking-tight">
+          <h1 className="mt-6 font-display text-[1.7rem] min-[360px]:text-[clamp(1.9rem,3.6vw,3.4rem)] font-bold leading-[1.02] tracking-tight">
             {["India's pioneering", "Formula Student", "Electric & Driverless team"].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
@@ -118,7 +118,7 @@ export function Hero() {
         {/* Car line drawing */}
         <motion.div
           style={{ y: carY, x: carX, rotateX: carTilt }}
-          className="pointer-events-none relative mx-auto mt-10 w-[112%] max-w-[1040px] [perspective:1200px] md:-mt-10 md:w-[78%] lg:-mt-28 lg:ml-[26%] lg:mr-0 lg:w-[66%]"
+          className="pointer-events-none relative mx-auto mt-10 w-[112%] max-w-[1040px] [perspective:1200px] md:mt-2 md:w-[78%] lg:-mt-28 lg:ml-[26%] lg:mr-0 lg:w-[66%]"
         >
           <motion.img
             src="/img/brand/car-outline.webp"

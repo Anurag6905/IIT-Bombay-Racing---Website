@@ -47,7 +47,7 @@ export default function About() {
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="eyebrow mb-5">Our mission</p>
-            <p className="font-display text-3xl font-semibold leading-tight md:text-4xl">{site.mission}</p>
+            <p className="font-display text-[1.6rem] font-semibold leading-tight sm:text-3xl md:text-4xl">{site.mission}</p>
           </div>
           <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
             {[

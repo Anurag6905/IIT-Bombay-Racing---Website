@@ -14,20 +14,20 @@ export default function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Say hello" outline="CONTACT" intro="Sponsorship, recruitment, media or a question about the car. Pick a topic and we'll route it to the right people." />
-      <Container className="grid gap-10 pb-24 lg:grid-cols-[1fr_1.3fr]">
+      <Container className="grid gap-6 pb-24 md:gap-10 lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
         <div className="space-y-4">
-          <a href={`mailto:${site.email}`} className="card flex items-center gap-4 p-6 transition hover:border-magenta/50">
-            <span className="grid size-12 place-items-center rounded-xl bg-magenta">
+          <a href={`mailto:${site.email}`} className="card flex min-w-0 items-center gap-4 p-5 transition sm:p-6 hover:border-magenta/50">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-magenta">
               <Mail className="size-5" />
             </span>
-            <span>
+            <span className="min-w-0">
               <span className="block text-sm text-muted">Email</span>
-              <span className="font-semibold">{site.email}</span>
+              <span className="block break-words font-semibold [overflow-wrap:anywhere]">{site.email}</span>
             </span>
           </a>
-          <div className="card p-6">
-            <div className="flex items-center gap-4">
-              <span className="grid size-12 place-items-center rounded-xl border border-white/10">
+          <div className="card p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10">
                 <MapPin className="size-5" />
               </span>
               <address className="not-italic">
@@ -38,7 +38,7 @@ export default function Contact() {
                 ))}
               </address>
             </div>
-            <div className="mt-6 h-64 overflow-hidden rounded-2xl border border-line">
+            <div className="mt-6 h-56 overflow-hidden sm:h-64 rounded-2xl border border-line">
               {map ? (
                 <iframe
                   title="Map to the Racing Design Lab"

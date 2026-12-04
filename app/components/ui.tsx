@@ -39,7 +39,7 @@ export function Button({
     y.set(0);
   };
   const styles = cn(
-    "group/btn relative inline-flex min-h-12 items-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors duration-300",
+    "group/btn relative inline-flex min-h-12 items-center gap-2 whitespace-nowrap overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors duration-300",
     variant === "primary" && "bg-magenta text-white shadow-[0_10px_40px_-10px_rgba(202,46,102,.8)] hover:bg-magenta-bright",
     variant === "ghost" && "border border-white/15 text-white hover:border-white/40 hover:bg-white/5",
     variant === "light" && "bg-white text-ink hover:bg-white/90",
@@ -58,7 +58,7 @@ export function Button({
   );
   const external = to?.startsWith("http") || to?.startsWith("mailto:");
   return (
-    <motion.span style={{ x: sx, y: sy }} className="inline-block" onMouseMove={move} onMouseLeave={reset}>
+    <motion.span style={{ x: sx, y: sy }} className="inline-block shrink-0" onMouseMove={move} onMouseLeave={reset}>
       {to ? (
         to.startsWith("#") ? (
           <a
@@ -107,7 +107,7 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={cn("mb-12 md:mb-16", align === "center" && "mx-auto text-center", className)}>
+    <div className={cn("mb-10 md:mb-16", align === "center" && "mx-auto text-center", className)}>
       <Reveal>
         <p className={cn("eyebrow mb-5 flex items-center gap-3", align === "center" && "justify-center")}>
           <span className="h-px w-8 bg-magenta" />
@@ -123,7 +123,7 @@ export function SectionHeading({
       />
       {kicker && (
         <Reveal delay={0.15}>
-          <div className={cn("mt-6 max-w-2xl text-lg leading-relaxed text-muted", align === "center" && "mx-auto")}>{kicker}</div>
+          <div className={cn("mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted sm:mt-6 sm:text-lg", align === "center" && "mx-auto")}>{kicker}</div>
         </Reveal>
       )}
     </div>
@@ -147,7 +147,7 @@ export function PageHero({
   image?: ReactNode;
 }) {
   return (
-    <section className="noise relative isolate overflow-hidden pb-16 pt-36 md:pb-24 md:pt-48">
+    <section className="noise relative isolate overflow-hidden pb-24 pt-32 sm:pt-36 md:pb-24 md:pt-48">
       <div className="grid-bg absolute inset-0 -z-20 mask-fade-b" />
       <div className="absolute -left-40 -top-40 -z-10 size-[42rem] rounded-full bg-purple/30 blur-[140px]" />
       <div className="absolute -right-40 top-20 -z-10 size-[30rem] rounded-full bg-magenta/20 blur-[140px]" />
@@ -160,7 +160,7 @@ export function PageHero({
       {outline && (
         <div
           aria-hidden
-          className="text-outline pointer-events-none absolute -bottom-[0.18em] left-0 -z-10 select-none whitespace-nowrap font-display text-[clamp(6rem,22vw,22rem)] font-bold leading-none"
+          className="text-outline pointer-events-none absolute -bottom-[0.18em] left-0 -z-10 select-none whitespace-nowrap font-display text-[clamp(4.5rem,22vw,22rem)] font-bold leading-none"
         >
           {outline}
         </div>
@@ -176,12 +176,12 @@ export function PageHero({
           as="h1"
           immediate
           text={title}
-          className="max-w-6xl text-[clamp(2.6rem,7.5vw,7rem)] font-bold leading-[0.95] tracking-tight"
+          className="max-w-6xl text-[clamp(2.4rem,7.5vw,7rem)] font-bold leading-[0.95] tracking-tight"
           wordClassName={(_, i) => (i === title.split(" ").length - 1 ? "text-brand" : undefined)}
         />
         {intro && (
           <Reveal immediate delay={0.2}>
-            <div className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{intro}</div>
+            <div className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-muted sm:mt-8 sm:text-lg md:text-xl">{intro}</div>
           </Reveal>
         )}
         {children && (

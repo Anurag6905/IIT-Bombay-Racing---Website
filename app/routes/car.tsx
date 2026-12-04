@@ -39,7 +39,7 @@ export default function CarPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <section ref={ref} className="noise relative isolate flex min-h-[92svh] items-end overflow-hidden pb-14 pt-32">
+      <section ref={ref} className="noise relative isolate flex min-h-[85svh] items-end overflow-hidden pb-12 pt-28 md:min-h-[92svh] md:pb-14 md:pt-32">
         <motion.div style={{ y, scale }} className="absolute inset-0 -z-20">
           <Img name={car.heroImage ?? car.image} alt={`${car.name}`} priority className="h-full w-full" />
         </motion.div>
@@ -70,20 +70,20 @@ export default function CarPage({ loaderData }: Route.ComponentProps) {
         <Container className="-mt-2">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
             {car.headline.map((h, k) => (
-              <Reveal key={h.label} delay={k * 0.06} className="bg-ink-2 p-6 md:p-8">
-                <div className="font-display text-2xl font-bold md:text-3xl">{h.value}</div>
-                <div className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">{h.label}</div>
+              <Reveal key={h.label} delay={k * 0.06} className="min-w-0 bg-ink-2 p-5 md:p-8">
+                <div className="font-display text-xl font-bold sm:text-2xl md:text-3xl">{h.value}</div>
+                <div className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted sm:text-[0.68rem] sm:tracking-[0.18em]">{h.label}</div>
               </Reveal>
             ))}
           </div>
         </Container>
       )}
 
-      <Container className="grid gap-16 py-24 lg:grid-cols-[1fr_1.3fr]">
+      <Container className="grid gap-12 py-20 md:gap-16 md:py-24 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <Reveal>
             <p className="eyebrow mb-5">The story</p>
-            <p className="text-xl leading-relaxed text-white/85 md:text-2xl">{car.story}</p>
+            <p className="text-lg leading-relaxed text-white/85 sm:text-xl md:text-2xl">{car.story}</p>
           </Reveal>
           {car.first && (
             <Reveal delay={0.1}>
@@ -115,13 +115,13 @@ export default function CarPage({ loaderData }: Route.ComponentProps) {
               {car.specs.map((g, k) => (
                 <Reveal key={g.group} delay={k * 0.05}>
                   <div className="card overflow-hidden">
-                    <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                    <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                       <h2 className="font-display text-lg font-semibold">{g.group}</h2>
                       <span className="font-mono text-xs text-dim">0{k + 1}</span>
                     </div>
                     <dl>
                       {g.items.map((s) => (
-                        <div key={s.label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line/60 px-6 py-3.5 last:border-0 md:grid-cols-[12rem_1fr]">
+                        <div key={s.label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-line/60 px-5 py-3.5 last:border-0 sm:grid-cols-[9rem_1fr] sm:px-6 md:grid-cols-[12rem_1fr]">
                           <dt className="text-sm text-muted">{s.label}</dt>
                           <dd className="text-sm font-medium text-white">{s.value}</dd>
                         </div>
@@ -141,14 +141,14 @@ export default function CarPage({ loaderData }: Route.ComponentProps) {
         <div className="grid gap-4 md:grid-cols-2">
           {[prev, next].map((c, k) =>
             c ? (
-              <Link key={c.slug} to={`/cars/${c.slug}`} className="group relative h-56 overflow-hidden rounded-3xl border border-line">
+              <Link key={c.slug} to={`/cars/${c.slug}`} className="group relative h-44 overflow-hidden rounded-3xl border border-line sm:h-56">
                 <Img name={c.image} alt="" sizes="50vw" className="absolute inset-0 h-full w-full" imgClassName="transition duration-[1.2s] group-hover:scale-110" />
                 <div className="absolute inset-0 bg-ink/70 transition group-hover:bg-ink/50" />
-                <div className={`absolute inset-0 flex flex-col justify-center p-8 ${k ? "items-end text-right" : ""}`}>
+                <div className={`absolute inset-0 flex flex-col justify-center p-6 sm:p-8 ${k ? "items-end text-right" : ""}`}>
                   <span className="eyebrow flex items-center gap-2">
                     {k ? <>Next <ArrowRight className="size-3" /></> : <><ArrowLeft className="size-3" /> Previous</>}
                   </span>
-                  <span className="mt-2 font-display text-4xl font-bold">{c.name}</span>
+                  <span className="mt-2 font-display text-3xl font-bold sm:text-4xl">{c.name}</span>
                   <span className="font-mono text-sm text-muted">{c.year}</span>
                 </div>
               </Link>

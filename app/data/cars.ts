@@ -429,7 +429,7 @@ export const cars: Car[] = [
     story:
       "E14 is about 42 kg lighter than the car before it. A single-piece carbon monocoque, twin rear EMRAX motors with torque vectoring, a 7.78 kWh Molicel pack and live LTE telemetry took it to the top step at FS Portugal 2026.",
     headline: [
-      { label: "Torsional stiffness", value: "3,360 Nm/°" },
+      { label: "Max speed", value: "140 km/h" },
       { label: "Usable energy", value: "7.78 kWh" },
       { label: "Aero L/D", value: "2.7" },
       { label: "Lighter", value: "−42 kg" },
@@ -439,7 +439,6 @@ export const cars: Car[] = [
         group: "Chassis",
         items: [
           { label: "Monocoque", value: "Single-piece carbon fibre, TC-240 prepreg + aluminium honeycomb" },
-          { label: "Torsional stiffness", value: "3,360 Nm/deg" },
           { label: "Suspension", value: "Double wishbone, pushrod, anti-roll bars" },
           { label: "Tyres", value: "Hoosier slicks" },
         ],

@@ -103,7 +103,7 @@ export default function Partners() {
                 <Img name="photos/night-team" alt="The team at night with the car and partner standee" className="h-full w-full" />
               </div>
               <div>
-                <blockquote className="font-display text-2xl font-semibold leading-snug md:text-3xl">“{testimonials[0].quote}”</blockquote>
+                <blockquote className="font-display text-xl font-semibold leading-snug sm:text-2xl md:text-3xl">“{testimonials[0].quote}”</blockquote>
                 <figcaption className="mt-6 text-muted">
                   {testimonials[0].name} · {testimonials[0].role}
                 </figcaption>

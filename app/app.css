@@ -45,8 +45,15 @@
   50% { background-position: 100% 50%; }
 }
 
+/* Pinned scroll-jacked layouts only where there's room for them (tablet+ with enough height);
+   phones and landscape phones get native swipe carousels instead. */
+@custom-variant pin (@media (min-width: 48rem) and (min-height: 37.5rem));
+@custom-variant swipe (@media not all and (min-width: 48rem) and (min-height: 37.5rem));
+
 @layer base {
   html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     background: var(--color-ink);
     color: #fff;
     color-scheme: dark;
@@ -75,6 +82,10 @@
   }
   p { text-wrap: pretty; }
   img { user-select: none; -webkit-user-drag: none; }
+  /* Below 16px iOS Safari zooms the page when a field is focused */
+  @media (max-width: 767px) {
+    input, textarea, select { font-size: 16px; }
+  }
 }
 
 @layer components {
@@ -110,6 +121,11 @@
     text-transform: uppercase;
     color: var(--color-muted);
   }
+  @media (max-width: 639px) {
+    .eyebrow { letter-spacing: 0.13em; }
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   .grid-bg {
     background-image:
       linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),

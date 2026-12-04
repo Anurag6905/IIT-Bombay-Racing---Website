@@ -48,9 +48,9 @@ export default function Support() {
         <div className="grid gap-4 md:grid-cols-3">
           {impact.map((x, i) => (
             <Reveal key={x.t} delay={i * 0.08}>
-              <div className={`h-full rounded-3xl p-8 ${i === 2 ? "bg-brand" : "card"}`}>
-                <span className="font-display text-6xl font-black text-white/15">0{i + 1}</span>
-                <h3 className="mt-4 font-display text-2xl font-semibold">{x.t}</h3>
+              <div className={`h-full rounded-3xl p-6 sm:p-8 ${i === 2 ? "bg-brand" : "card"}`}>
+                <span className="font-display text-5xl font-black text-white/15 sm:text-6xl">0{i + 1}</span>
+                <h3 className="mt-4 font-display text-2xl font-semibold md:text-xl lg:text-2xl">{x.t}</h3>
                 <p className="mt-3 text-white/75">{x.d}</p>
               </div>
             </Reveal>
